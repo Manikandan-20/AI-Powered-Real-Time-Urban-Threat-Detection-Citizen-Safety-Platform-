@@ -1,0 +1,82 @@
+# Environment variables (keep .env.example templates)
+.env
+.env.*
+!.env.example
+
+# Python virtual environments, bytecode, and test/coverage caches
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node.js dependencies and frontend build outputs
+node_modules/
+dist/
+build/
+.vite/
+
+# SQLite databases, backups, and SQL dumps
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sql
+*.sql.gz
+*.sql.zip
+*.dump
+*.bak
+*.backup
+*.backup_*
+
+# AI model weights and local inference/training run outputs
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.weights
+backend/models/*
+!backend/models/.gitkeep
+
+# Test videos, dataset samples, and large media files
+backend/test_videos/
+dataset/sample_videos/*
+!dataset/sample_videos/.gitkeep
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.flv
+*.wmv
+
+# Uploaded files, evidence, and generated recordings (preserve directory placeholders)
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/evidence/*
+!backend/evidence/.gitkeep
+
+# Logs and temporary files
+*.log
+logs/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS and IDE-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
