@@ -1,0 +1,28 @@
+# Lightweight Render API-only dependencies (Python 3.12, CPU-only Linux)
+# Excludes torch, torchvision, ultralytics, lap, CUDA packages, and test tooling.
+# Local Windows GPU development continues to use backend/requirements.txt.
+
+# Core Web Framework & Server
+fastapi>=0.115.0
+uvicorn>=0.32.0
+websockets>=14.0
+python-multipart>=0.0.12
+
+# Configuration & Validation
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+
+# Database (TiDB Cloud via PyMySQL + verified TLS)
+SQLAlchemy>=2.0.35
+PyMySQL>=1.1.1
+cryptography>=43.0.0
+certifi>=2024.8.30
+
+# Authentication & Password Hashing (Python 3.12 compatible)
+PyJWT>=2.9.0
+pwdlib[argon2]>=0.2.1
+
+# Headless Video/Image Utilities (avoids libGL.so.1 requirement on Linux)
+opencv-python-headless>=4.10.0
+numpy>=1.26.4

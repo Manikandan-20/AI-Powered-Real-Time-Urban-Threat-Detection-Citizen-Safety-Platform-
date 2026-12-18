@@ -27,14 +27,16 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Initialize storage directories, database tables, and WebSocket event loop."""
+    """Validate runtime settings, initialize storage directories, DB tables, and WebSocket loop."""
+    settings.validate_runtime_settings()
     settings.ensure_directories()
     init_db()
     ws_manager.set_event_loop(asyncio.get_running_loop())
     logger.info(
-        "%s v%s initialized (db=%s).",
+        "%s v%s initialized (env=%s, db=%s).",
         settings.APP_NAME,
         settings.APP_VERSION,
+        settings.ENVIRONMENT,
         settings.safe_database_url,
     )
     yield
@@ -58,6 +60,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

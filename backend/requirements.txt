@@ -13,12 +13,16 @@ python-dotenv>=1.0.1
 SQLAlchemy>=2.0.35
 PyMySQL>=1.1.1
 cryptography>=43.0.0
+certifi>=2024.8.30
 
 # Authentication & Password Hashing (Python 3.12 compatible)
 PyJWT>=2.9.0
 pwdlib[argon2]>=0.2.1
 
 # Video Processing & Numerics
+# Note: On headless Linux containers (e.g. Render), opencv-python requires system libs
+# (libgl1, libglib2.0-0) unless opencv-python-headless is installed in the container image.
+# Kept as opencv-python here to preserve the Windows GPU development environment.
 opencv-python>=4.10.0
 numpy>=1.26.4
 
